@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Newz Club – Last 15 Days Archive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            background: #E7F3FF;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #0f172a;
+        }
+        header {
+            background: #5BBEFF;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            color: white;
+            font-size: 24px;
+        }
+        header a {
+            color: #f0f9ff;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 10px;
+            border: 1px solid rgba(255,255,255,0.7);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        header a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .filter-box {
+            background: white;
+            border-radius: 10px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .filter-box label {
+            font-weight: 600;
+        }
+
+        .filter-box input[type="date"] {
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .filter-box button {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: none;
+            background: #0c75d6;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-box button:hover {
+            background: #0757a9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        th {
+            background: #dbeafe;
+            text-align: left;
+        }
+        tr:hover {
+            background: #f1f5f9;
+        }
+        a.link {
+            color: #0c75d6;
+            text-decoration: none;
+        }
+        a.link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Newz Club – Archive (Last 15 Days)</h1>
+    <div>
+        <a href="/">← Back to Trending</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <form class="filter-box" method="get" action="/archive">
+        <label for="start">From:</label>
+        <input type="date" id="start" name="start" value="{{ start_date }}">
+
+        <label for="end">To:</label>
+        <input type="date" id="end" name="end" value="{{ end_date }}">
+
+        <button type="submit">Apply</button>
+    </form>
+
+    {% if news_list %}
+        <table>
+            <thead>
+            <tr>
+                <th>Fetched At (IST)</th>
+                <th>Source</th>
+                <th>Title</th>
+                <th>Published</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in news_list %}
+                <tr>
+                    <td>{{ item.fetched_at_ist }}</td>
+                    <td>{{ item.source }}</td>
+                    <td>
+                        <a class="link" href="{{ item.link }}" target="_blank">
+                            {{ item.title }}
+                        </a>
+                    </td>
+                    <td>{{ item.published }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No data found for selected dates or last 15 days.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

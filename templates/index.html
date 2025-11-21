@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Newz Club – Top Trending News</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            background: #E7F3FF;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #0f172a;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background: #5BBEFF;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        header img.logo {
+            height: 60px;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: #f0f9ff;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 15px;
+            border: 1px solid rgba(255,255,255,0.6);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .top-bar {
+            max-width: 950px;
+            margin: 10px auto 0;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar span.label {
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 10px auto 30px;
+            padding: 0 15px;
+        }
+
+        /* FILTERS */
+        .filters {
+            margin: 10px 0 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            border-radius: 999px;
+            border: 1px solid #c4ddff;
+            background: white;
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #0c75d6;
+            color: white;
+            border-color: #0c75d6;
+        }
+
+        /* GRID LAYOUT */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 900px) {
+            .cards-grid {
+                grid-template-columns: 2fr 2fr;
+            }
+            .card--hero {
+                grid-column: span 2;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 18px;
+            border: 1px solid #bcdcff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+            border-color: #5BBEFF;
+        }
+
+        .card--hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .card--hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .news-img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #d9eaff;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            color: #1e3a8a;
+            text-transform: uppercase;
+        }
+
+        .badge-hot {
+            background: #fca5a5;
+            border: 1px solid #fecaca;
+            color: #7f1d1d;
+        }
+
+        .source-pill {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #334155;
+            margin-left: 8px;
+        }
+
+        .title {
+            font-size: 20px;
+            margin: 8px 0 4px;
+            font-weight: 600;
+        }
+
+        .title-hero {
+            font-size: 22px;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .snippet {
+            font-size: 15px;
+            color: #334155;
+            margin-top: 6px;
+        }
+
+        a.link {
+            display: inline-block;
+            margin-top: 8px;
+            color: #0c75d6;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a.link:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-left">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+        <h1>Newz Club – Trending Now</h1>
+    </div>
+    <div class="nav-links">
+        <a href="/archive">Last 15 Days Archive</a>
+    </div>
+</header>
+
+<div class="top-bar">
+    <div>
+        <span class="label">📰 Top 10 trending stories in India</span>
+    </div>
+    <div>
+        <small>Last updated: {{ last_updated }} IST</small>
+    </div>
+</div>
+
+<div class="container">
+
+    {% if news_list %}
+
+        <!-- SOURCE FILTER BUTTONS -->
+        <div class="filters">
+            <button class="filter-btn active" data-source="all">All sources</button>
+            <button class="filter-btn" data-source="Times Of India">Times Of India</button>
+            <button class="filter-btn" data-source="Economic Times">Economic Times</button>
+            <button class="filter-btn" data-source="India Today">India Today</button>
+            <button class="filter-btn" data-source="NDTV">NDTV</button>
+            <button class="filter-btn" data-source="News18">News18</button>
+        </div>
+
+        <div class="cards-grid">
+            {% for item in news_list %}
+            <article class="card {% if loop.first %}card--hero{% endif %}"
+                     data-source="{{ item.source }}">
+                
+                {% if loop.first %}
+                    <!-- HERO CARD LAYOUT -->
+                    <div>
+                        {% if item.image %}
+                            <img src="{{ item.image }}" class="news-img"
+                                 onerror="this.src='https://via.placeholder.com/600x280?text=No+Image'">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span class="badge {% if item.freq > 1 %}badge-hot{% endif %}">
+                            {% if item.freq > 1 %}
+                                Trending • {{ item.freq }} sources
+                            {% else %}
+                                Single Source
+                            {% endif %}
+                        </span>
+                        <span class="source-pill">{{ item.source }}</span>
+
+                        <h2 class="title title-hero">{{ item.title }}</h2>
+
+                        <div class="meta">
+                            Cluster: {{ item.cluster_size }} &nbsp;|&nbsp; {{ item.published }}
+                        </div>
+
+                        <p class="snippet">{{ item.content[:260] }}...</p>
+
+                        <a href="{{ item.link }}" target="_blank" class="link">Read full article →</a>
+                    </div>
+                {% else %}
+                    <!-- NORMAL CARD -->
+                    {% if item.image %}
+                        <img src="{{ item.image }}" class="news-img"
+                             onerror="this.src='https://via.placeholder.com/600x280?text=No+Image'">
+                    {% endif %}
+
+                    <span class="badge {% if item.freq > 1 %}badge-hot{% endif %}">
+                        {% if item.freq > 1 %}
+                            Trending • {{ item.freq }} sources
+                        {% else %}
+                            Single Source
+                        {% endif %}
+                    </span>
+                    <span class="source-pill">{{ item.source }}</span>
+
+                    <h2 class="title">{{ item.title }}</h2>
+
+                    <div class="meta">
+                        Cluster: {{ item.cluster_size }} &nbsp;|&nbsp; {{ item.published }}
+                    </div>
+
+                    <p class="snippet">{{ item.content[:260] }}...</p>
+
+                    <a href="{{ item.link }}" target="_blank" class="link">Read full article →</a>
+                {% endif %}
+
+            </article>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <p>No news found. Did you run fetch_and_store.py?</p>
+    {% endif %}
+
+</div>
+
+<!-- SIMPLE CLIENT-SIDE SOURCE FILTER -->
+<script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const source = btn.getAttribute("data-source");
+
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            cards.forEach(card => {
+                const cardSource = card.getAttribute("data-source");
+                if (source === "all" || cardSource === source) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

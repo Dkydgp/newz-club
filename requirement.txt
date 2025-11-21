@@ -1,0 +1,9 @@
+flask
+chromadb
+feedparser
+beautifulsoup4
+requests
+pytz
+python-dateutil
+urllib3
+lxml
